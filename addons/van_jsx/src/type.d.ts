@@ -4,6 +4,11 @@ import { VanNode } from "./createElement";
 export type Primitive = string | number | boolean | bigint;
 export type Key = number | string | symbol;
 export type PrimitiveChild = Primitive;
+// Numeric lengths are accepted as numbers (the runtime appends `px`), and
+// CSS custom properties (`--name`) are passed through verbatim.
+export type VanCSSProperties = CSS.Properties<string | number> & {
+    [customProperty: `--${string}`]: string | number | undefined;
+};
 interface EventHandler<E extends Event = Event> {
     (event: E): void;
 }
@@ -547,7 +552,7 @@ export interface HTMLAttributes<T> extends AriaAttributes, DOMAttributes, Reacti
     placeholder?: string | undefined;
     slot?: string | undefined;
     spellCheck?: Booleanish | undefined;
-    style?: CSS.Properties | undefined;
+    style?: VanCSSProperties | undefined;
     tabIndex?: number | undefined;
     title?: string | undefined;
     translate?: "yes" | "no" | undefined;
@@ -598,7 +603,7 @@ export interface SVGAttributes<T> extends AriaAttributes, DOMAttributes, Reactiv
     method?: string | undefined;
     min?: number | string | undefined;
     name?: string | undefined;
-    style?: CSS.Properties | undefined;
+    style?: VanCSSProperties | undefined;
     target?: string | undefined;
     type?: string | undefined;
     width?: number | string | undefined;
